@@ -18,10 +18,10 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
+        User::factory(8)->create([
             // 'name' => 'Test User',
             // 'email' => 'test@example.com',
-            'date_of_birth' => Carbon::now()->subYear(20)->format('Y-m-d')
+            'date_of_birth' => Carbon::now()->subYears(20)->format('Y-m-d')
         ]);
     }
 }
