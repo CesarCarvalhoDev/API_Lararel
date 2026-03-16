@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserCollection;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Exception;
 use Illuminate\Http\Request;
@@ -23,7 +24,9 @@ class UserController extends Controller
 
         $users =  User::skip($skip)->take($regPerPage)->orderByDesc('id')->get();
 
-        return new UserCollection($users);
+        $usersCollection = new UserCollection($users);
+
+        return response($usersCollection, 200);
     }
 
     /**
@@ -39,7 +42,7 @@ class UserController extends Controller
             $user->password = Hash::make(123);
             $user->save();
 
-            return response()->json($user, 201);
+            return response()->json(new UserResource($user), 201);
 
         } catch (\Exception $ex) {
             return response()->json(['message' => 'Falha ao inserir usuário!'], 400);
@@ -63,7 +66,8 @@ class UserController extends Controller
 
         try {
             $user->update($data);
-            return response()->json($user, 200);
+
+            return response()->json(new UserResource($user), 200);
 
         } catch (\Exception $ex) {
             return response()->json(['message' => 'Falha ao atualizar usuário!'], 400);
@@ -76,11 +80,11 @@ class UserController extends Controller
     public function destroy(User $user)
     {
         try {
-            $removed = User::destroy($user->id);
+            $removed = $user->delete();
             if(!$removed){
                 throw new Exception();
             }
-            return response()->json($user, 204);
+            return response()->noContent(204);
 
         } catch (\Exception $ex) {
             return response()->json(['message' => 'Falha ao remover usuário!'], 400);

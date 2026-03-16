@@ -17,7 +17,7 @@ class UserCollection extends ResourceCollection
     {
         $totalUsers = User::count();
         return [
-            'data' => UserResorce::collection($this->collection),
+            'data' => UserResource::collection($this->collection),
             'infos'=> [
                 'total_users' => $totalUsers,
             ],
